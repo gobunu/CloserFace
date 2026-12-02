@@ -17,6 +17,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/gobunu/CloserFace/releases/download/Paper/main.pdf">
+    <img src="https://img.shields.io/badge/Paper-PDF-red.svg" alt="Paper PDF"/>
+  </a>
+  <a href="https://github.com/gobunu/CloserFace/releases/download/Paper/supp.pdf">
+    <img src="https://img.shields.io/badge/Supplementary_material-Paper-orange.svg" alt="Supplementary material"/>
+  </a>
   <a href="https://github.com/gobunu/CloserFace/releases">
     <img src="https://img.shields.io/github/downloads/gobunu/CloserFace/total.svg" alt="GitHub downloads"/>
   </a>
