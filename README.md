@@ -17,6 +17,9 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.04102">
+    <img src="https://img.shields.io/badge/Paper-arXiv-red?logo=arxiv&logoSvg" alt="arXiv"/>
+  </a>
   <a href="https://github.com/gobunu/CloserFace/releases/download/Paper/main.pdf">
     <img src="https://img.shields.io/badge/Paper-PDF-red.svg" alt="Paper PDF"/>
   </a>
@@ -105,7 +108,7 @@
 - [x] [Visual Examples](#visual-examples)
 - [ ] [Code and pretrained models](#todo)
 - [x] [Results](#results)
-- [ ] [Citation](#citation)
+- [x] [Citation](#citation)
 
 ## <a name="results"></a>🔎 Results
 
@@ -191,4 +194,13 @@ Quantitative tables and qualitative figures from the main paper and supplementar
 
 ## <a name="citation"></a>📎 Citation
 
-TBD
+If you find this work helpful in your research, please cite the following paper.
+
+```bibtex
+@article{gong2026closerface,
+    title={{Closer from Afar: Tackling Texture Smearing in Realistic Portrait Restoration}},
+    author={Gong, Jue and Zhou, Zihan and Chen, Kaidi and Wang, Jingkai and Chen, Zheng and Zhang, Yulun},
+    journal={arXiv preprint 2612.04102},
+    year={2026}
+}
+```
