@@ -3,213 +3,262 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CloserFace: a one-step diffusion framework for realistic portrait restoration under texture smearing and complex imaging degradations.">
-  <meta name="theme-color" content="#f7f4ef">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Closer from Afar — CloserFace">
-  <meta property="og:description" content="Tackling texture smearing in realistic portrait restoration with dual-granularity visual guidance and one-step diffusion.">
+  <title>CloserFace: Closer from Afar</title>
+  <link rel="icon" href="assets/mark.svg?v=20261207" type="image/svg+xml">
+  <meta name="description" content="Closer from Afar: Tackling Texture Smearing in Realistic Portrait Restoration. A one-step diffusion framework for portrait restoration.">
+  <meta property="og:title" content="CloserFace: Closer from Afar">
+  <meta property="og:description" content="One-step diffusion for realistic portrait restoration under texture smearing.">
   <meta property="og:image" content="https://raw.githubusercontent.com/gobunu/CloserFace/main/images/showcase/afarface_01608.png">
-  <title>Closer from Afar · CloserFace</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
-  <link rel="preload" as="image" href="assets/examples/afarface_01608/result.webp">
-  <script src="assets/main.js" defer></script>
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/styles.css?v=20261207">
+  <script src="assets/main.js?v=20261207" defer></script>
 </head>
-<body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="CloserFace home"><img src="assets/mark.svg" width="37" height="37" alt=""><span>Closer<span class="brand-accent">Face</span><span class="brand-dot">.</span></span></a>
-      <nav class="nav-links" aria-label="Project sections">
-        <a href="#overview">Overview</a><a href="#lab">Texture Lab</a><a href="#method">Method</a><a href="#afarface">AfarFace</a><a href="#results">Results</a>
-      </nav>
-      <a class="nav-paper" href="https://arxiv.org/abs/2612.04102" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="wordmark" aria-label="CloserFace">
+        <img class="logo-icon" src="assets/mark.svg?v=20261207" alt="" aria-hidden="true">
+        <span>CloserFace</span>
+      </div>
+      <h1>Closer from Afar: Tackling Texture Smearing in Realistic Portrait Restoration</h1>
+      <p class="authors">
+        <a href="https://github.com/gobunu">Jue Gong</a>,
+        <a href="https://github.com/littletoilet">Zihan Zhou</a>,
+        <span class="author-name">Kaidi Chen</span>,
+        <a href="https://github.com/jkwang28">Jingkai Wang</a>,
+        <a href="https://zhengchen1999.github.io/">Zheng Chen</a>,
+        <a href="https://yulunzhang.com/">Yulun Zhang<sup>*</sup></a>
+      </p>
+      <p class="affiliation">Shanghai Jiao Tong University &nbsp; · &nbsp; <sup>*</sup> Corresponding author</p>
+      <p class="tagline">A one-step diffusion framework for realistic portrait restoration under texture smearing, with dual-granularity visual guidance and optional reference conditioning.</p>
+      <div class="venue">arXiv 2026</div>
+      <div class="actions" aria-label="Project links">
+        <a class="button" href="https://github.com/gobunu/CloserFace/releases/download/Paper/main.pdf" target="_blank" rel="noopener">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"></path>
+              <path d="M14 2v5h5"></path>
+              <path d="M8 16h8"></path>
+              <path d="M8 12h8"></path>
+            </svg>
+          </span>
+          <span class="button-label">Paper</span>
+        </a>
+        <a class="button" href="https://arxiv.org/abs/2612.04102" target="_blank" rel="noopener">
+          <span class="button-icon arxiv-icon" aria-hidden="true">X</span>
+          <span class="button-label">arXiv</span>
+        </a>
+        <a class="button" href="https://github.com/gobunu/CloserFace/releases/download/Paper/supp.pdf" target="_blank" rel="noopener">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"></path>
+              <path d="M14 2v5h5"></path>
+              <path d="M8 16h8"></path>
+              <path d="M8 12h8"></path>
+            </svg>
+          </span>
+          <span class="button-label">Supplementary</span>
+        </a>
+        <a class="button" href="https://github.com/gobunu/CloserFace" target="_blank" rel="noopener">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.12c-3.13.68-3.8-1.35-3.8-1.35-.5-1.29-1.25-1.63-1.25-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1.01 1.72 2.64 1.22 3.28.93.1-.73.4-1.22.72-1.5-2.5-.28-5.12-1.25-5.12-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.7 10.7 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.14 5.54.41.35.77 1.03.77 2.08v3.12c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"></path>
+            </svg>
+          </span>
+          <span class="button-label">Code</span>
+        </a>
+      </div>
+      <p class="release-status">Code and pretrained models coming soon.</p>
     </div>
   </header>
-  <main id="main">
-    <section class="hero" id="overview" aria-labelledby="page-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="kicker hero-kicker"><span class="status-pill"><i></i> arXiv preprint · 2026</span><span>REALISTIC PORTRAIT RESTORATION</span></p>
-          <h1 id="page-title"><span class="hero-title">Closer from<br><em>Afar.</em><span class="title-reticle" aria-hidden="true"></span></span><span class="hero-subtitle">Tackling Texture Smearing in Realistic Portrait Restoration</span></h1>
-          <p class="hero-intro">Faces captured from afar often look clean, yet lose their natural texture. CloserFace brings structural cues and fine-grained visual information together in a single diffusion step.</p>
-          <div class="authors" aria-label="Authors">
-            <a href="https://www.juegong.cn/" target="_blank" rel="noopener noreferrer">Jue Gong</a>,
-            <a href="https://github.com/littletoilet" target="_blank" rel="noopener noreferrer">Zihan Zhou</a>, <span class="author-name">Kaidi Chen</span>,<br>
-            <a href="https://github.com/jkwang28" target="_blank" rel="noopener noreferrer">Jingkai Wang</a>,
-            <a href="https://zhengchen1999.github.io/" target="_blank" rel="noopener noreferrer">Zheng Chen</a>,
-            <a href="https://yulunzhang.com/" target="_blank" rel="noopener noreferrer">Yulun Zhang<sup>*</sup></a>
-          </div>
-          <p class="affiliation">Shanghai Jiao Tong University <span>· <sup>*</sup> Corresponding author</span></p>
-          <div class="actions" aria-label="Paper and repository links">
-            <a class="btn btn-primary" href="https://github.com/gobunu/CloserFace/releases/download/Paper/main.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v6h5M9 13h7M9 17h7"/></svg> Paper</a>
-            <a class="btn btn-outline" href="https://github.com/gobunu/CloserFace/releases/download/Paper/supp.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 10h8M8 14h8M8 17h5"/></svg> Supplement</a>
-            <a class="btn btn-outline" href="https://github.com/gobunu/CloserFace" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.3a9.7 9.7 0 0 0-3.07 18.9c.48.09.66-.2.66-.47v-1.77c-2.7.59-3.27-1.14-3.27-1.14-.44-1.12-1.08-1.42-1.08-1.42-.88-.6.07-.59.07-.59.97.07 1.48.99 1.48.99.87 1.48 2.28 1.05 2.83.8.09-.62.34-1.05.62-1.29-2.16-.25-4.44-1.08-4.44-4.8 0-1.06.38-1.93 1-2.61-.1-.25-.44-1.24.1-2.58 0 0 .82-.27 2.68 1a9.4 9.4 0 0 1 4.88 0c1.86-1.27 2.68-1 2.68-1 .54 1.34.2 2.33.1 2.58.62.68 1 1.55 1 2.61 0 3.73-2.28 4.55-4.45 4.79.35.3.66.89.66 1.79v2.64c0 .27.18.56.67.47A9.7 9.7 0 0 0 12 2.3z"/></svg> GitHub</a>
-          </div>
-          <p class="release-note"><span class="release-dot"></span> Code and pretrained models coming soon.</p>
-        </div>
-        <figure class="hero-photo">
-          <div class="photo-top"><span><i class="live-dot"></i> MATCHED VIEW / AFARFACE</span><span class="photo-index">CASE 01</span></div>
-          <div class="wipe hero-wipe" id="hero-wipe" style="--split:43%" data-wipe="hero-range" aria-label="Before-and-after comparison of a smartphone portrait and CloserFace result">
-            <img class="wipe-before" src="assets/examples/afarface_01608/input.webp" alt="Degraded, device-processed AfarFace portrait" width="512" height="512" fetchpriority="high">
-            <img class="wipe-after" src="assets/examples/afarface_01608/result.webp" alt="The corresponding portrait restored by CloserFace with a reference" width="512" height="512" fetchpriority="high">
-            <span class="wipe-label wipe-label-before">Captured <small>LQ</small></span><span class="wipe-label wipe-label-after">CloserFace <small>WITH REF</small></span>
-            <span class="wipe-divider" aria-hidden="true"><span class="wipe-handle"><svg viewBox="0 0 32 32"><path d="m12 9-7 7 7 7M20 9l7 7-7 7"/></svg></span></span>
-            <span class="corner top-left" aria-hidden="true"></span><span class="corner top-right" aria-hidden="true"></span><span class="corner bottom-left" aria-hidden="true"></span><span class="corner bottom-right" aria-hidden="true"></span>
-          </div>
-          <div class="wipe-control hero-control"><span>BEFORE</span><input class="range" id="hero-range" type="range" min="0" max="100" value="43" aria-label="Reveal the original or CloserFace output"><span>AFTER</span></div>
-          <figcaption class="photo-caption"><span>Actual reference-guided result · Main paper, Fig. 6</span><a href="#lab">Inspect details <span aria-hidden="true">↘</span></a></figcaption>
-        </figure>
-      </div>
-      <div class="wrap proof-strip" aria-label="Project at a glance">
-        <div><span class="proof-num">1<span> step</span></span><span>One-step diffusion</span></div>
-        <div><span class="proof-num">2<span> scales</span></span><span>Global &amp; local visual guidance</span></div>
-        <div><span class="proof-num">1,000<span> pairs</span></span><span>Captured with five smartphones</span></div>
-        <a class="proof-link" href="#lab"><span class="round-arrow" aria-hidden="true">↓</span><span>Take a closer look</span></a>
-      </div>
-    </section>
 
-    <section class="section intro-section" id="motivation" aria-labelledby="motivation-title">
-      <div class="wrap">
-        <div class="section-kicker"><span>01 / ABSTRACT &amp; MOTIVATION</span><span class="section-rule"></span><span>Texture smearing</span></div>
-        <div class="section-heading intro-heading">
-          <h2 id="motivation-title">When a clean image<br>still lacks <em>detail.</em></h2>
-          <div class="body-copy"><p>Modern smartphones and enhancement algorithms often restore images before they reach us, especially at high digital zoom. Denoising and sharpening can leave smooth color patches, missing facial details, and residual artifacts.</p><p>CloserFace learns from <strong>restoration-augmented degradations</strong> that model those processing effects. Dual-granularity visual guidance preserves overall structure while giving fine local features a direct path into the diffusion model. The same backbone can also incorporate complementary reference images.</p></div>
-        </div>
-        <div class="region-study">
-          <div class="region-top"><div><span class="tiny-kicker">FIGURE 5B / REGION ANALYSIS</span><h3>What texture smearing looks like</h3></div><div class="segmented" role="group" aria-label="Display region analysis as portraits or region maps"><button type="button" data-region-mode="photo" aria-pressed="true">Portrait</button><button type="button" data-region-mode="map" aria-pressed="false">Region map</button></div></div>
-          <div class="region-images">
-            <figure><div class="region-image"><img id="region-input" src="assets/regions/input.webp" loading="lazy" width="512" height="453" alt="Device-processed portrait with texture smearing"></div><figcaption><span class="tiny-number">01</span><div><strong>Captured input</strong><small>Flat, merged texture regions</small></div></figcaption></figure>
-            <figure class="region-ours"><div class="region-image"><img id="region-result" src="assets/regions/result.webp" loading="lazy" width="512" height="453" alt="The corresponding CloserFace restoration"></div><figcaption><span class="tiny-number">02</span><div><strong>CloserFace</strong><small>Finer local variations</small></div><span class="region-star" aria-label="Our method">✳</span></figcaption></figure>
-            <figure><div class="region-image"><img id="region-target" src="assets/regions/target.webp" loading="lazy" width="512" height="453" alt="The paired high-quality target"></div><figcaption><span class="tiny-number">03</span><div><strong>Ground truth</strong><small>Paired high-quality portrait</small></div></figcaption></figure>
-          </div>
-          <p class="region-caption"><span class="color-key" aria-hidden="true"></span><span id="region-description">Compare the matched portraits or switch to the measured region maps. Brighter regions in the maps indicate larger merged areas.</span> <a href="https://arxiv.org/abs/2612.04102" target="_blank" rel="noopener noreferrer">Analysis in the paper ↗</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark-section lab-section" id="lab" aria-labelledby="lab-title">
-      <div class="wrap">
-        <div class="section-kicker dark-kicker"><span>02 / INTERACTIVE RESULTS</span><span class="section-rule"></span><span>Closer in detail</span></div>
-        <div class="section-heading lab-heading"><div><p class="eyebrow-micro"><span class="live-dot"></span> VIEW THE PUBLISHED RESULTS</p><h2 id="lab-title">Texture <em>Lab.</em></h2></div><p>Choose a published case, slide between the input and the restored portrait, and move the focus window to inspect exactly the same region.</p></div>
-        <div class="lab-shell">
-          <div class="sample-toolbar">
-            <div class="category-tabs" role="group" aria-label="Filter restoration examples by dataset">
-              <button type="button" data-category="AfarFace" aria-pressed="true">AfarFace <span>02</span></button><button type="button" data-category="Real-world" aria-pressed="false">Real-world <span>02</span></button><button type="button" data-category="CelebA-Test-Ref" aria-pressed="false">CelebA <span>01</span></button><button type="button" data-category="ReFace-Test" aria-pressed="false">ReFace <span>01</span></button>
+  <section class="band" id="examples">
+    <div class="container">
+      <h2 class="example-title">Realistic Portrait Restoration</h2>
+      <figure class="figure gallery-figure">
+        <div class="gallery-grid">
+          <div class="gallery-case">
+            <div class="wipe" id="hero-wipe" data-wipe="hero-range" style="--split:44%" aria-label="AfarFace input and restored image comparison">
+              <img class="wipe-before" src="assets/examples/afarface_01608/input.webp" width="512" height="512" alt="AfarFace: degraded input">
+              <img class="wipe-after" src="assets/examples/afarface_01608/result.webp" width="512" height="512" alt="AfarFace: CloserFace restoration with reference">
+              <span class="wipe-label wipe-label-before">Input</span><span class="wipe-label wipe-label-after">CloserFace</span>
+              <span class="wipe-divider" aria-hidden="true"><span class="wipe-handle">‹&nbsp;›</span></span>
             </div>
-            <div id="sample-list" class="sample-list" role="group" aria-label="Choose a portrait">
-              <button type="button" class="sample-button selected" data-initial="afarface_01608" aria-pressed="true"><img src="assets/examples/afarface_01608/result.webp" width="40" height="40" alt=""><span>01</span></button>
-              <button type="button" class="sample-button" data-initial="afarface_11057" aria-pressed="false"><img src="assets/examples/afarface_11057/result.webp" width="40" height="40" alt=""><span>02</span></button>
-            </div>
+            <div class="gallery-control"><input id="hero-range" type="range" min="0" max="100" value="44" aria-label="AfarFace before-and-after comparison"><span class="gallery-title">AfarFace</span></div>
           </div>
-          <div class="workbench">
-            <div class="compare-pane">
-              <div class="pane-bar"><div><span class="small-breadcrumb" id="sample-tag">AFARFACE / CASE 01</span><span class="sample-title" id="sample-title">Smartphone portrait I</span></div><div class="segmented dark-segmented" role="group" aria-label="Comparison layout"><button type="button" data-compare-mode="wipe" aria-pressed="true">Wipe</button><button type="button" data-compare-mode="pair" aria-pressed="false">Side-by-side</button></div></div>
-              <div class="main-compare">
-                <div id="lab-wipe" class="wipe lab-wipe" style="--split:46%" data-wipe="lab-range" aria-label="Matched before-and-after image">
-                  <img id="lab-before" class="wipe-before" src="assets/examples/afarface_01608/input.webp" width="512" height="512" alt="Selected degraded input">
-                  <img id="lab-after" class="wipe-after" src="assets/examples/afarface_01608/result.webp" width="512" height="512" alt="Selected reference-guided CloserFace result">
-                  <span class="wipe-label wipe-label-before">LQ input</span><span class="wipe-label wipe-label-after">CloserFace</span>
-                  <span class="wipe-divider" aria-hidden="true"><span class="wipe-handle"><svg viewBox="0 0 32 32"><path d="m12 9-7 7 7 7M20 9l7 7-7 7"/></svg></span></span>
-                </div>
-                <div class="lab-pair" id="lab-pair" hidden><figure><img id="pair-before" src="assets/examples/afarface_01608/input.webp" width="512" height="512" alt="Selected degraded input"><figcaption>LQ input</figcaption></figure><figure><img id="pair-after" src="assets/examples/afarface_01608/result.webp" width="512" height="512" alt="Selected restored result"><figcaption>CloserFace</figcaption></figure></div>
-              </div>
-              <div class="wipe-control lab-control" id="lab-control"><span>LQ INPUT</span><input class="range" id="lab-range" type="range" min="0" max="100" value="46" aria-label="Reveal original or restored portrait in the texture lab"><span>CLOSERFACE</span></div>
-              <p class="case-note" id="sample-note">Paired capture after smartphone imaging and on-device processing.</p>
+          <div class="gallery-case">
+            <div class="wipe" id="showcase-wipe-1" data-wipe="showcase-range-1" style="--split:44%" aria-label="Real-world input and restored image comparison">
+              <img class="wipe-before" src="assets/examples/real_world_C087/input.webp" width="512" height="512" alt="Real-world: degraded input">
+              <img class="wipe-after" src="assets/examples/real_world_C087/result.webp" width="512" height="512" alt="Real-world: CloserFace restoration with reference">
+              <span class="wipe-label wipe-label-before">Input</span><span class="wipe-label wipe-label-after">CloserFace</span>
+              <span class="wipe-divider" aria-hidden="true"><span class="wipe-handle">‹&nbsp;›</span></span>
             </div>
-            <div class="inspector-pane">
-              <div class="pane-bar inspector-bar"><div><span class="small-breadcrumb">SYNCHRONIZED DETAIL</span><span class="sample-title">Focus window</span></div><div class="segmented dark-segmented zoom-switch" role="group" aria-label="Detail magnification"><button type="button" data-zoom="2" aria-pressed="false">2×</button><button type="button" data-zoom="3" aria-pressed="true">3×</button><button type="button" data-zoom="4" aria-pressed="false">4×</button></div></div>
-              <div class="focus-row">
-                <div class="focus-map" id="focus-map" tabindex="0" role="group" aria-label="Move the detail window by dragging, tapping, or using the arrow keys">
-                  <img id="focus-image" src="assets/examples/afarface_01608/result.webp" width="512" height="512" alt="Restored portrait with movable focus area"><span id="focus-box" class="focus-box" style="left:44%;top:28%;width:33.333%;height:33.333%" aria-hidden="true"><i></i></span>
-                </div>
-                <div class="focus-copy"><strong><span class="dot-reticle" aria-hidden="true"></span> Inspect the same area</strong><p>Drag the focus frame or tap the portrait to move the window. Both crops stay synchronized.</p><button type="button" class="text-button" id="focus-reset">Reset focus ↺</button></div>
-              </div>
-              <div class="detail-pair">
-                <figure><div class="detail-view"><img id="detail-before" src="assets/examples/afarface_01608/input.webp" alt="Magnified region of the degraded input" width="512" height="512"></div><figcaption>LQ input <span class="zoom-caption">3×</span></figcaption></figure>
-                <figure class="detail-output"><div class="detail-view"><img id="detail-after" src="assets/examples/afarface_01608/result.webp" alt="Same magnified region of the restored result" width="512" height="512"></div><figcaption>CloserFace <span class="zoom-caption">3×</span></figcaption></figure>
-              </div>
-              <div class="supporting-views" id="supporting-views">
-                <div class="context-tile"><img id="lab-reference" src="assets/examples/afarface_01608/reference.webp" width="160" height="160" alt="Reference portrait used in the published example"><div><strong>Reference</strong><span>Complementary identity evidence</span></div></div>
-                <div class="context-tile" id="target-tile"><img id="lab-target" src="assets/examples/afarface_01608/target.webp" width="159" height="160" alt="Paired high-quality target from the paper"><div><strong>Paired HQ</strong><span id="target-note">Color-calibrated target</span></div></div>
-              </div>
-              <p class="inspector-footnote">Focus magnification is a display operation on fixed images, not extra model inference.</p>
+            <div class="gallery-control"><input id="showcase-range-1" type="range" min="0" max="100" value="44" aria-label="Real-world before-and-after comparison"><span class="gallery-title">Real-world</span></div>
+          </div>
+          <div class="gallery-case">
+            <div class="wipe" id="showcase-wipe-2" data-wipe="showcase-range-2" style="--split:44%" aria-label="ReFace-Test input and restored image comparison">
+              <img class="wipe-before" src="assets/examples/reface_443/input.webp" width="512" height="512" alt="ReFace-Test: degraded input">
+              <img class="wipe-after" src="assets/examples/reface_443/result.webp" width="512" height="512" alt="ReFace-Test: CloserFace restoration with reference">
+              <span class="wipe-label wipe-label-before">Input</span><span class="wipe-label wipe-label-after">CloserFace</span>
+              <span class="wipe-divider" aria-hidden="true"><span class="wipe-handle">‹&nbsp;›</span></span>
             </div>
+            <div class="gallery-control"><input id="showcase-range-2" type="range" min="0" max="100" value="44" aria-label="ReFace-Test before-and-after comparison"><span class="gallery-title">ReFace-Test</span></div>
           </div>
-          <div class="lab-footer"><span><i class="live-dot"></i> <span id="example-mode">REFERENCE-GUIDED RESTORATION</span></span><span>Six cases from the main paper, Fig. 6 · Reference/HQ thumbnails reproduced from the published figure</span><span id="sample-announcement" class="sr-only" aria-live="polite"></span></div>
         </div>
-      </div>
-    </section>
+        <figcaption class="caption">Reference-guided CloserFace results on smartphone captures, real-world portraits, and standard benchmarks. Drag each dividing line to compare the input and restored image. <a href="#visual-results">More qualitative results.</a></figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <section class="section method-section" id="method" aria-labelledby="method-title">
-      <div class="wrap">
-        <div class="section-kicker"><span>03 / THE METHOD</span><span class="section-rule"></span><span>Structure + texture</span></div>
-        <div class="section-heading"><h2 id="method-title">One pass.<br><em>Two</em> scales of guidance.</h2><p>We train a single-step diffusion backbone to recover faces from partially restored inputs. Three design choices connect the imaging process, local evidence, and optional references.</p></div>
-        <div class="method-cards">
-          <article class="method-card"><span class="method-no">01</span><div class="method-icon degrade-icon" aria-hidden="true"><span></span><span></span><span></span></div><h3>Restoration-augmented degradations</h3><p>Simulate the effects of capture and early restoration before training the final recovery model.</p><ol class="degrade-steps"><li>Blur, noise, downsampling</li><li>Lightweight restoration</li><li>Optional post-degradation</li></ol></article>
-          <article class="method-card"><span class="method-no">02</span><div class="method-icon guidance-icon" aria-hidden="true"><span></span><span></span></div><h3>Dual-granularity visual guidance</h3><p>Global prompts convey appearance and facial layout. Local patch tokens retain fine-grained evidence for texture reconstruction.</p><div class="method-facts"><span><strong>81</strong> global prompts</span><span><strong>8 × 8</strong> pixel patches</span></div></article>
-          <article class="method-card"><span class="method-no">03</span><div class="method-icon route-icon" aria-hidden="true"><span></span><span></span><span></span></div><h3>Additive reference conditioning</h3><p>A separate reference attention branch is trained over the frozen first-stage model. Lightweight routing handles either restoration setting.</p><div class="route-diagram"><span class="route-base">Input guidance</span><span class="route-plus">+</span><span class="route-ref">Optional reference</span></div></article>
+  <section class="section" id="abstract">
+    <div class="container">
+      <h2>Abstract</h2>
+      <div class="lead-text">
+        <p>Degraded face images often undergo restoration before reaching users, particularly in smartphone photography with high-magnification digital zoom. Such processing can reduce visible noise and blur while leaving missing details, texture smearing, and residual artifacts. This reveals a gap between conventional synthetic degradations and processed real-world inputs.</p>
+        <p>We propose <strong>CloserFace</strong>, a one-step diffusion framework trained with restoration-augmented degradations to model these effects. Dual-granularity visual guidance (DGVG) combines global appearance and structural cues with local patch information for texture reconstruction. An additive reference-conditioning design enables the same backbone to restore images with or without references.</p>
+        <p>We further introduce <strong>AfarFace</strong>, a paired smartphone benchmark that captures practical imaging and on-device processing conditions. Experiments on established benchmarks and AfarFace demonstrate improved portrait restoration and realistic facial detail recovery.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="method">
+    <div class="container">
+      <h2>Method</h2>
+      <p class="method-lead">CloserFace models the degradation and processing effects that occur in real imaging pipelines. It combines global structure and local texture guidance in a shared one-step diffusion backbone, with an independently trained reference branch for incorporating complementary facial details.</p>
+
+      <h3>Restoration-augmented degradations</h3>
+      <p class="method-lead">Lightweight restoration is incorporated between initial and optional post-degradation operations during training data synthesis. The resulting samples better cover the texture smearing and processing artifacts found in partially restored real-world inputs.</p>
+      <figure class="figure no-shadow region-figure">
+        <div class="region-images">
+          <div><img src="assets/regions/input.webp" width="512" height="453" alt="Device-processed portrait" loading="lazy"><span>Input</span></div>
+          <div><img src="assets/regions/result.webp" width="512" height="453" alt="Restored portrait" loading="lazy"><span>CloserFace</span></div>
+          <div><img src="assets/regions/target.webp" width="512" height="453" alt="Paired high-quality portrait" loading="lazy"><span>Ground truth</span></div>
+          <div><img src="assets/regions/input-map.webp" width="512" height="453" alt="Merged-region area map of Input" loading="lazy"></div>
+          <div><img src="assets/regions/result-map.webp" width="512" height="453" alt="Merged-region area map of CloserFace" loading="lazy"></div>
+          <div><img src="assets/regions/target-map.webp" width="512" height="453" alt="Merged-region area map of Ground truth" loading="lazy"></div>
         </div>
-        <div class="guidance-panel">
-          <div class="guidance-text"><span class="tiny-kicker">GUIDANCE EXPLORER / SCHEMATIC</span><h3>From the whole face to a local neighborhood.</h3><p>A frozen VQ encoder provides a global feature grid, while the local branch embeds non-overlapping 8 × 8 pixel patches. Each local query uses its corresponding 9 × 9 patch neighborhood; boundary windows shift inward.</p><p class="guidance-hint"><span class="dot-reticle"></span> Move the query in the local panel to explore its window.</p></div>
-          <div class="guide-figures">
-            <figure><div class="guide-image global-grid"><img src="assets/examples/afarface_01608/input.webp" width="512" height="512" loading="lazy" alt="Schematic global feature grid over the degraded portrait"><div class="grid-overlay" aria-hidden="true"></div></div><figcaption><strong>Global</strong><span>16 × 16 feature grid → pooled prompts</span></figcaption></figure>
-            <figure><div class="guide-image local-grid" id="guide-local" tabindex="0" role="group" aria-label="Schematic 64 by 64 patch grid; move query with pointer or arrow keys"><img src="assets/examples/afarface_01608/input.webp" width="512" height="512" loading="lazy" alt="Schematic local patch grid over the same portrait"><div class="grid-overlay" aria-hidden="true"></div><div id="guide-box" class="guide-box" aria-hidden="true" style="left:53.125%;top:35.9375%"><i></i></div><div id="guide-query" class="guide-query" aria-hidden="true" style="left:60.15625%;top:42.96875%"></div></div><figcaption><strong>Local</strong><span>9 × 9 patch neighborhood</span></figcaption></figure>
-          </div>
-          <p class="guidance-disclaimer">Illustrative token geometry at 512 × 512 resolution, not learned attention weights.</p>
+        <figcaption class="caption">Region-based analysis of texture smearing (Fig. 5b). Top: input, CloserFace, and paired ground truth. Bottom: corresponding merged-region area maps, where brighter colors indicate larger merged regions.</figcaption>
+      </figure>
+
+      <h3>Dual-granularity visual guidance and optional references</h3>
+      <p class="method-lead">Global visual prompts provide appearance and structural information, while the local branch directly uses fine-grained patch tokens. A separate reference attention branch is trained over the frozen first-stage model, enabling reference-guided and reference-free restoration through the same backbone.</p>
+      <figure class="figure no-shadow">
+        <img src="images/framework.png" width="2361" height="554" alt="Overall two-stage training framework of CloserFace and dual-granularity visual guidance" loading="lazy">
+        <figcaption class="caption">Overview of CloserFace. Stage 1 learns reference-free restoration with dual-granularity visual guidance; stage 2 adds independent reference attention.</figcaption>
+      </figure>
+      <h3 id="afarface">AfarFace: paired smartphone benchmark</h3>
+      <p class="method-lead">AfarFace links high-quality source portraits with images captured by smartphones at high digital zoom. Its controlled acquisition protocol retains the real device imaging and restoration effects while calibrating the paired HQ target for evaluation.</p>
+      <div class="benchmark-stats" aria-label="AfarFace benchmark overview"><div><strong>200</strong><span>Source portraits</span></div><div><strong>5</strong><span>Smartphones</span></div><div><strong>1,000</strong><span>Paired test images</span></div><div><strong>512 × 512</strong><span>Aligned resolution</span></div></div>
+      <figure class="figure no-shadow acquisition-figure">
+        <img src="assets/acquisition.webp" width="820" height="407" alt="Controlled smartphone capture with color and brightness calibration of the high-quality target" loading="lazy">
+        <figcaption class="caption">Controlled smartphone acquisition and HQ calibration (Fig. 5a). The captured LQ image is retained unchanged.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="container">
+      <h2>Results</h2>
+      <p class="method-lead">CloserFace improves portrait restoration on CelebA-Test-Ref, ReFace-Test, AfarFace, and real-world images. Both reference-free and reference-guided variants show strong reconstruction and perceptual quality, as reported in the paper.</p>
+      <details>
+        <summary>Quantitative Comparisons</summary>
+        <div class="details-content table-stack">
+          <figure class="figure no-shadow"><img src="images/paper/main_table_1.png" width="1694" height="1137" alt="Quantitative comparisons on ReFace-Test and CelebA-Test-Ref" loading="lazy"><figcaption class="caption">Quantitative evaluation on ReFace-Test and CelebA-Test-Ref.</figcaption></figure>
+          <figure class="figure no-shadow"><img src="images/paper/main_table_2.png" width="1694" height="720" alt="Quantitative comparisons on AfarFace and the real-world test set" loading="lazy"><figcaption class="caption">Quantitative evaluation on AfarFace and the real-world test set.</figcaption></figure>
         </div>
-        <figure class="framework"><img src="images/framework.png" width="2361" height="554" loading="lazy" alt="Published two-stage CloserFace framework with a VAE, U-Net, global and local visual prompts, and the optional reference attention branch"><figcaption><span><strong>CloserFace framework.</strong> Stage 1 learns reference-free restoration; stage 2 adds independent reference attention with the first-stage model frozen.</span><a href="images/framework.png" target="_blank" rel="noopener noreferrer">View full figure ↗</a></figcaption></figure>
-      </div>
-    </section>
-
-    <section class="section afarface-section" id="afarface" aria-labelledby="afarface-title">
-      <div class="wrap">
-        <div class="section-kicker"><span>04 / THE BENCHMARK</span><span class="section-rule"></span><span>Real smartphone imaging</span></div>
-        <div class="section-heading afarface-heading"><div><p class="eyebrow-micro"><span class="small-outline-dot"></span> PAIRED TELEPHOTO BENCHMARK</p><h2 id="afarface-title"><em>Afar</em>Face.</h2></div><p>Real imaging effects meet controlled evaluation. AfarFace retains the practical imaging and on-device processing of smartphones while linking captured portraits with paired high-quality targets.</p></div>
-        <div class="dataset-band"><div><strong>200</strong><span>Source portraits</span></div><div><strong>5</strong><span>Smartphones</span></div><div><strong>1,000</strong><span>Paired test images</span></div><div><strong>512²</strong><span>Aligned portrait grid</span></div></div>
-        <div class="acquisition-layout"><figure class="acquisition-figure"><div class="acquisition-image"><img src="assets/acquisition.webp" width="820" height="407" alt="Published acquisition diagram showing smartphone capture, color calibration, brightness calibration and paired ground truth" loading="lazy"></div><figcaption>Controlled smartphone telephoto acquisition &amp; HQ calibration · Fig. 5a</figcaption></figure><ol class="acquisition-steps"><li><span class="step-index">01</span><div><strong>Display</strong><p>Portraits are shown with alignment markers, identifiers and a color chart.</p></div></li><li><span class="step-index">02</span><div><strong>Capture</strong><p>Five smartphones photograph the displayed portraits using telephoto and high digital zoom.</p></div></li><li><span class="step-index">03</span><div><strong>Calibrate</strong><p>Geometrically align and calibrate the HQ target's color and local brightness, retaining the captured LQ unchanged.</p></div></li></ol></div>
-        <p class="benchmark-note">AfarFace is a paired evaluation benchmark described in the paper. See the main paper and supplementary material for capture, calibration and evaluation details.</p>
-      </div>
-    </section>
-
-    <section class="section results-section" id="results" aria-labelledby="results-title">
-      <div class="wrap">
-        <div class="section-kicker"><span>05 / EVALUATION</span><span class="section-rule"></span><span>Published quantitative results</span></div>
-        <div class="section-heading"><h2 id="results-title">Measured on<br><em>real captures.</em></h2><p>CloserFace supports restoration with and without references. The paper evaluates both settings on ReFace-Test, CelebA-Test-Ref, AfarFace, and a 230-image real-world test set.</p></div>
-        <div class="metrics-head"><div><span class="tiny-kicker">AFARFACE / 1,000 PAIRS / TABLE 2</span><h3>Selected metrics from both variants</h3></div><div class="metrics-legend"><span><i class="legend-best"></i> Better of the two variants</span></div></div>
-        <div class="metric-cards">
-          <article class="metric-card"><div class="metric-title"><strong>DISTS</strong><span>↓ lower</span></div><p>Structure / texture distance</p><div class="metric-value"><span class="variant-label">No ref</span><span>0.1417</span></div><div class="metric-value metric-best"><span class="variant-label">With ref</span><strong>0.1349</strong></div></article>
-          <article class="metric-card"><div class="metric-title"><strong>LPIPS</strong><span>↓ lower</span></div><p>Perceptual distance</p><div class="metric-value"><span class="variant-label">No ref</span><span>0.1975</span></div><div class="metric-value metric-best"><span class="variant-label">With ref</span><strong>0.1916</strong></div></article>
-          <article class="metric-card"><div class="metric-title"><strong>RCD</strong><span>↓ lower</span></div><p>Region-count deficit</p><div class="metric-value metric-best"><span class="variant-label">No ref</span><strong>2.6219%</strong></div><div class="metric-value"><span class="variant-label">With ref</span><span>4.0389%</span></div></article>
-          <article class="metric-card"><div class="metric-title"><strong>TOPIQ</strong><span>↑ higher</span></div><p>Face perceptual quality</p><div class="metric-value metric-best"><span class="variant-label">No ref</span><strong>0.8499</strong></div><div class="metric-value"><span class="variant-label">With ref</span><span>0.8354</span></div></article>
+      </details>
+      <details open id="visual-results">
+        <summary>Visual Comparisons</summary>
+        <div class="details-content table-stack">
+          <figure class="figure no-shadow result-figure">
+            <div class="result-grid">
+              <div class="result-label">Reference</div>
+              <div class="result-label">Input</div>
+              <div class="result-label">CloserFace</div>
+              <div class="result-label">Ground truth</div>
+              <a href="assets/examples/afarface_01608/reference.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View AfarFace Reference"><img src="assets/examples/afarface_01608/reference.webp?v=20261207" width="512" height="512" alt="AfarFace: Reference" loading="lazy"></a>
+              <a href="assets/examples/afarface_01608/input.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View AfarFace Input"><img src="assets/examples/afarface_01608/input.webp" width="512" height="512" alt="AfarFace: Input" loading="lazy"></a>
+              <a href="assets/examples/afarface_01608/result.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View AfarFace CloserFace"><img src="assets/examples/afarface_01608/result.webp" width="512" height="512" alt="AfarFace: CloserFace" loading="lazy"></a>
+              <a href="assets/examples/afarface_01608/target.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View AfarFace Ground truth"><img src="assets/examples/afarface_01608/target.webp?v=20261207" width="512" height="512" alt="AfarFace: Ground truth" loading="lazy"></a>
+              <a href="assets/examples/afarface_11057/reference.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View AfarFace Reference"><img src="assets/examples/afarface_11057/reference.webp?v=20261207" width="512" height="512" alt="AfarFace: Reference" loading="lazy"></a>
+              <a href="assets/examples/afarface_11057/input.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View AfarFace Input"><img src="assets/examples/afarface_11057/input.webp" width="512" height="512" alt="AfarFace: Input" loading="lazy"></a>
+              <a href="assets/examples/afarface_11057/result.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View AfarFace CloserFace"><img src="assets/examples/afarface_11057/result.webp" width="512" height="512" alt="AfarFace: CloserFace" loading="lazy"></a>
+              <a href="assets/examples/afarface_11057/target.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View AfarFace Ground truth"><img src="assets/examples/afarface_11057/target.webp?v=20261207" width="512" height="512" alt="AfarFace: Ground truth" loading="lazy"></a>
+            </div>
+            <figcaption class="caption"><strong>AfarFace.</strong> Paired smartphone captures; HQ is color-calibrated.</figcaption>
+          </figure>
+          <figure class="figure no-shadow result-figure">
+            <div class="result-grid unpaired">
+              <div class="result-label">Reference</div>
+              <div class="result-label">Input</div>
+              <div class="result-label">CloserFace</div>
+              <a href="assets/examples/real_world_C087/reference.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View Real-world Reference"><img src="assets/examples/real_world_C087/reference.webp?v=20261207" width="512" height="512" alt="Real-world: Reference" loading="lazy"></a>
+              <a href="assets/examples/real_world_C087/input.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View Real-world Input"><img src="assets/examples/real_world_C087/input.webp" width="512" height="512" alt="Real-world: Input" loading="lazy"></a>
+              <a href="assets/examples/real_world_C087/result.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View Real-world CloserFace"><img src="assets/examples/real_world_C087/result.webp" width="512" height="512" alt="Real-world: CloserFace" loading="lazy"></a>
+              <a href="assets/examples/real_world_C170/reference.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View Real-world Reference"><img src="assets/examples/real_world_C170/reference.webp?v=20261207" width="330" height="330" alt="Real-world: Reference" loading="lazy"></a>
+              <a href="assets/examples/real_world_C170/input.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View Real-world Input"><img src="assets/examples/real_world_C170/input.webp" width="512" height="512" alt="Real-world: Input" loading="lazy"></a>
+              <a href="assets/examples/real_world_C170/result.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View Real-world CloserFace"><img src="assets/examples/real_world_C170/result.webp" width="512" height="512" alt="Real-world: CloserFace" loading="lazy"></a>
+            </div>
+            <figcaption class="caption"><strong>Real-world.</strong> Real-world concert photographs (without paired ground truth).</figcaption>
+          </figure>
+          <figure class="figure no-shadow result-figure">
+            <div class="result-grid">
+              <div class="result-label">Reference</div>
+              <div class="result-label">Input</div>
+              <div class="result-label">CloserFace</div>
+              <div class="result-label">Ground truth</div>
+              <a href="assets/examples/celeba_12724/reference.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View CelebA-Test-Ref Reference"><img src="assets/examples/celeba_12724/reference.webp?v=20261207" width="512" height="512" alt="CelebA-Test-Ref: Reference" loading="lazy"></a>
+              <a href="assets/examples/celeba_12724/input.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View CelebA-Test-Ref Input"><img src="assets/examples/celeba_12724/input.webp" width="512" height="512" alt="CelebA-Test-Ref: Input" loading="lazy"></a>
+              <a href="assets/examples/celeba_12724/result.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View CelebA-Test-Ref CloserFace"><img src="assets/examples/celeba_12724/result.webp" width="512" height="512" alt="CelebA-Test-Ref: CloserFace" loading="lazy"></a>
+              <a href="assets/examples/celeba_12724/target.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View CelebA-Test-Ref Ground truth"><img src="assets/examples/celeba_12724/target.webp?v=20261207" width="512" height="512" alt="CelebA-Test-Ref: Ground truth" loading="lazy"></a>
+            </div>
+            <figcaption class="caption"><strong>CelebA-Test-Ref.</strong> Qualitative result on CelebA-Test-Ref.</figcaption>
+          </figure>
+          <figure class="figure no-shadow result-figure">
+            <div class="result-grid">
+              <div class="result-label">Reference</div>
+              <div class="result-label">Input</div>
+              <div class="result-label">CloserFace</div>
+              <div class="result-label">Ground truth</div>
+              <a href="assets/examples/reface_443/reference.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View ReFace-Test Reference"><img src="assets/examples/reface_443/reference.webp?v=20261207" width="512" height="512" alt="ReFace-Test: Reference" loading="lazy"></a>
+              <a href="assets/examples/reface_443/input.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View ReFace-Test Input"><img src="assets/examples/reface_443/input.webp" width="512" height="512" alt="ReFace-Test: Input" loading="lazy"></a>
+              <a href="assets/examples/reface_443/result.webp" target="_blank" rel="noopener" class="result-tile" aria-label="View ReFace-Test CloserFace"><img src="assets/examples/reface_443/result.webp" width="512" height="512" alt="ReFace-Test: CloserFace" loading="lazy"></a>
+              <a href="assets/examples/reface_443/target.webp?v=20261207" target="_blank" rel="noopener" class="result-tile" aria-label="View ReFace-Test Ground truth"><img src="assets/examples/reface_443/target.webp?v=20261207" width="512" height="512" alt="ReFace-Test: Ground truth" loading="lazy"></a>
+            </div>
+            <figcaption class="caption"><strong>ReFace-Test.</strong> Qualitative result on ReFace-Test.</figcaption>
+          </figure>
         </div>
-        <p class="metrics-caption">Values are taken from Table 2 of the main paper. Highlighting compares the two CloserFace variants only; the complete multi-method tables follow.</p>
-        <div class="table-list"><details><summary><span class="table-index">01</span><span><strong>Standard benchmarks</strong><small>ReFace-Test and CelebA-Test-Ref · Table 1</small></span><span class="table-action" aria-hidden="true"></span></summary><div class="table-body"><a href="images/paper/main_table_1.png" target="_blank" rel="noopener noreferrer"><img src="images/paper/main_table_1.png" width="1694" height="1137" alt="Published Table 1: quantitative comparison on ReFace-Test and CelebA-Test-Ref" loading="lazy"></a></div></details><details><summary><span class="table-index">02</span><span><strong>Real-world imaging</strong><small>AfarFace and real-world test set · Table 2</small></span><span class="table-action" aria-hidden="true"></span></summary><div class="table-body"><a href="images/paper/main_table_2.png" target="_blank" rel="noopener noreferrer"><img src="images/paper/main_table_2.png" width="1694" height="720" alt="Published Table 2: quantitative comparison on AfarFace and the real-world test set" loading="lazy"></a></div></details></div>
-        <a class="inline-paper-link" href="https://github.com/gobunu/CloserFace/releases/download/Paper/supp.pdf" target="_blank" rel="noopener noreferrer">More visual results and analysis in the supplementary material <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+        <p class="caption visual-note">Reference-guided examples from Figure 6 of the main paper. All reference and ground-truth panels correspond to the same published examples.</p>
+      </details>
+      <p class="more-results">Complete qualitative comparisons and additional analysis are available in the <a href="https://github.com/gobunu/CloserFace/releases/download/Paper/supp.pdf" target="_blank" rel="noopener">supplementary material</a>.</p>
+    </div>
+  </section>
 
-    <section class="section citation-section" id="citation" aria-labelledby="citation-title">
-      <div class="wrap citation-grid">
-        <div><div class="section-kicker"><span>06 / PAPER &amp; RESOURCES</span></div><h2 id="citation-title">Read. Explore.<br><em>Cite.</em></h2><p>Preprint released on arXiv in December 2026. The paper and supplementary material are available; code and pretrained models will follow.</p><div class="resource-links"><a href="https://arxiv.org/abs/2612.04102" target="_blank" rel="noopener noreferrer">arXiv:2612.04102 ↗</a><a href="https://github.com/gobunu/CloserFace/releases/download/Paper/main.pdf" target="_blank" rel="noopener noreferrer">Main paper ↗</a><a href="https://github.com/gobunu/CloserFace/releases/download/Paper/supp.pdf" target="_blank" rel="noopener noreferrer">Supplement ↗</a><a href="https://github.com/gobunu/CloserFace" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-        <div class="citation-card"><div class="citation-toolbar"><span><span class="code-dot"></span> BibTeX</span><button type="button" id="copy-citation" class="copy-button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div><pre><code id="bibtex">@article{gong2026closerface,
-  title={{Closer from Afar: Tackling Texture Smearing
-         in Realistic Portrait Restoration}},
-  author={Gong, Jue and Zhou, Zihan and Chen, Kaidi and
-          Wang, Jingkai and Chen, Zheng and Zhang, Yulun},
+  <section class="section soft" id="bibtex">
+    <div class="container">
+      <h2>BibTeX</h2>
+      <div class="bibtex-wrap">
+        <button class="copy" id="copy-citation" type="button"><span>Copy</span></button>
+        <pre id="citation">@article{gong2026closerface,
+  title={{Closer from Afar: Tackling Texture Smearing in Realistic Portrait Restoration}},
+  author={Gong, Jue and Zhou, Zihan and Chen, Kaidi and Wang, Jingkai and Chen, Zheng and Zhang, Yulun},
   journal={arXiv preprint 2612.04102},
   year={2026}
-}</code></pre><p id="copy-status" class="copy-status" aria-live="polite">If this work is useful in your research, please cite the paper.</p></div>
+}</pre>
+        <span class="sr-only" id="copy-status" aria-live="polite"></span>
       </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand"><a class="brand" href="#top"><img src="assets/mark.svg" width="37" height="37" alt=""><span>Closer<span class="brand-accent">Face</span><span class="brand-dot">.</span></span></a><h2>Closer, from<br><em>wherever you are.</em></h2><p>A research project on faithful portrait restoration.</p><a class="footer-top" href="#top">Back to top ↑</a></div>
-      <div class="visitor-card" aria-labelledby="visitor-title"><div class="visitor-head"><div><span class="tiny-kicker">RESEARCH REACH</span><h3 id="visitor-title">Visitors around the world</h3></div><span class="visitor-globe" aria-hidden="true">◎</span></div><div class="visitor-map" id="visitor-map"><img id="world-base" src="assets/world.svg" alt="Decorative world land outline, not geographic visit statistics" width="640" height="250" loading="lazy"><a id="map-link" class="live-map-link" target="_blank" rel="noopener noreferrer" hidden><img id="live-map" alt="Approximate geographic distribution of CloserFace project visitors" referrerpolicy="no-referrer"></a><span id="map-status" class="map-status">Map data not connected yet</span></div><div class="visitor-controls"><button type="button" id="visitor-load" class="visitor-button">Show visit count ↗</button><span id="counter-status" aria-live="polite">Optional third-party widget</span><img id="visitor-count" alt="CloserFace project page visit counter" referrerpolicy="no-referrer" hidden></div><p class="visitor-note">Visitor widgets only load on request; the service receives your network address. Count reflects widget loads, not unique individuals. <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Map outline: Natural Earth.</a></p></div>
     </div>
-    <div class="wrap footer-bottom"><span>© 2026 CloserFace authors · Shanghai Jiao Tong University</span><span><a href="https://arxiv.org/abs/2612.04102" target="_blank" rel="noopener noreferrer">Paper</a> <span>·</span> <a href="https://github.com/gobunu/CloserFace" target="_blank" rel="noopener noreferrer">Repository</a></span></div>
+  </section>
+
+  <footer>
+    <div class="visitor-card" aria-labelledby="visitor-title">
+      <h3 id="visitor-title">Visitors around the world</h3>
+      <div class="visitor-map" id="visitor-map"><img id="world-base" src="assets/world.svg?v=20261207" width="640" height="250" alt="Decorative land outline, not visitor statistics" loading="lazy"><a id="map-link" hidden target="_blank" rel="noopener noreferrer"><img id="live-map" alt="Approximate distribution of project visitor locations" referrerpolicy="no-referrer"></a><span id="map-status" class="map-status">Map data not connected yet</span></div>
+      <div class="visitor-controls"><button type="button" id="visitor-load">Show visit count</button><span id="counter-status" aria-live="polite">Optional third-party widget</span><img id="visitor-count" alt="CloserFace project page visit counter" referrerpolicy="no-referrer" hidden></div>
+      <p class="visitor-note">Visitor widgets only load on request; the service receives your network address. Count reflects widget loads, not unique individuals. <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Map outline: Natural Earth.</a></p>
+    </div>
+    <p class="footer-note">© 2026 CloserFace authors · Shanghai Jiao Tong University</p>
+    <p class="footer-note">This page follows a lightweight academic project page layout.</p>
   </footer>
-  <noscript><p class="noscript">JavaScript enables the comparison slider and texture inspection controls. The published images and paper links remain available above.</p></noscript>
 </body>
 </html>
