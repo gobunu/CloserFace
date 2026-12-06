@@ -527,3 +527,13 @@ input[type='range'] { width: 100%; accent-color: var(--blue); height: 22px; marg
   .more-results { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Original CloserFace branding: only the logo/wordmark, not the paper-page template. */
+.closerface-brand { gap: 12px; }
+.closerface-brand .logo-icon { width: 78px; height: 78px; flex: 0 0 78px; border-radius: 0; filter: none; }
+.closerface-brand .wordmark-type { display: block; width: 286px; height: auto; }
+@media (max-width: 760px) {
+  .closerface-brand { flex-direction: row; gap: 8px; max-width: 100%; }
+  .closerface-brand .logo-icon { width: 60px; height: 60px; flex-basis: 60px; }
+  .closerface-brand .wordmark-type { width: min(222px, calc(100vw - 112px)); }
+}
