@@ -69,20 +69,52 @@ $('#copy-citation').addEventListener('click', async () => {
   }
 });
 
-// Display a lightweight visitor map with the independent counter's cumulative total.
-// The map records the pageview; the second image is display-only (Stats4U's rl=1).
-// Load it after the map so both show the same counter without recording a second hit.
+// Show the same-origin aggregate snapshot immediately, even when third-party
+// images are unavailable. A browser with an explicit privacy opt-out sees the
+// snapshot without contacting the external statistics service.
 const visitorMap = $('#visitor-map-image');
 const visitorCount = $('#visitor-count-image');
+const snapshotStatus = $('#visitor-snapshot-status');
 const privacyOptOut = navigator.globalPrivacyControl === true ||
   ['1', 'yes'].includes(navigator.doNotTrack) || window.doNotTrack === '1';
-if (visitorMap && visitorCount && !privacyOptOut) {
-  visitorMap.addEventListener('load', () => {
-    $('#visitor-statistics').hidden = false;
-    visitorCount.addEventListener('load', () => {
-      $('#visitor-total').hidden = false;
-    }, { once: true });
-    visitorCount.src = visitorCount.dataset.src;
-  }, { once: true });
-  visitorMap.src = visitorMap.dataset.src;
+
+if (visitorMap && visitorCount && snapshotStatus) {
+  // A timestamp describes the read-only cache, not the date of an individual visit.
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    fetch('assets/audience-snapshot.json', { cache: 'no-store' })
+      .then(response => response.ok ? response.json() : null)
+      .then(snapshot => {
+        if (!snapshot || !snapshot.display_only || !snapshot.fetched_at) return;
+        const date = new Date(snapshot.fetched_at);
+        if (Number.isNaN(date.getTime())) return;
+        snapshotStatus.title = 'Saved at ' + date.toISOString().replace('T', ' ').replace('Z', ' UTC');
+      })
+      .catch(() => { /* The saved images remain visible. */ });
+  }
+
+  // Fetch into detached images and reuse those exact elements, so swapping the
+  // live map into the page never issues a second counting request. The total
+  // uses the provider's read-only rl=1 parameter.
+  const loadLiveImage = target => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.id = target.id;
+    image.alt = target.alt;
+    image.referrerPolicy = 'no-referrer';
+    if (target.hasAttribute('width')) image.width = target.width;
+    image.onload = () => image.naturalWidth > 0 ? resolve(image) : reject(new Error('Invalid image'));
+    image.onerror = () => reject(new Error('Statistics image unavailable'));
+    image.src = target.dataset.src;
+  });
+  const refreshLive = async () => {
+    if (privacyOptOut) return;
+    try {
+      const liveMap = await loadLiveImage(visitorMap);
+      const liveTotal = await loadLiveImage(visitorCount);
+      visitorMap.replaceWith(liveMap);
+      visitorCount.replaceWith(liveTotal);
+      snapshotStatus.hidden = true;
+    } catch (_) { /* Keep the genuine saved snapshot; do not retry or bypass blocking. */ }
+  };
+  if (document.readyState === 'complete') refreshLive();
+  else window.addEventListener('load', refreshLive, { once: true });
 }
