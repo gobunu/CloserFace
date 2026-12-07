@@ -4,17 +4,12 @@ on:
   push:
     branches: [main]
     paths:
-      - 'index.html'
-      - '.nojekyll'
-      - 'assets/**'
-      - 'images/**'
-      - 'tools/build_project_page.py'
-      - 'tools/refresh_visitor_snapshot.py'
-      - 'tools/visitor-snapshot-requirements.txt'
       - '.github/workflows/deploy-project-page.yml'
   schedule:
-    # Hourly, away from the top of the hour when runners are busiest.
-    - cron: '22 * * * *'
+    # Refresh the cache on even calendar dates at 10:22 China time.
+    # A month boundary may add a day; it never triggers twice on consecutive dates.
+    # Scheduled workflows live on the default branch; page sources do not.
+    - cron: '22 2 2-30/2 * *'
   workflow_dispatch:
 
 permissions:
@@ -33,10 +28,16 @@ jobs:
       contents: read
       pages: read
     steps:
-      - name: Check out the project page
+      - name: Check out project-page sources
         uses: actions/checkout@v6
         with:
+          ref: gh-pages
           persist-credentials: false
+
+      - name: Record page source
+        run: |
+          echo "Page source branch: gh-pages"
+          echo "Page source revision: $(git rev-parse HEAD)"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
