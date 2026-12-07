@@ -13,21 +13,19 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const clamp = (v,min,max) => Math.min(max,Math.max(min,v));
 
-// Independent wipe controls, also operable with native range inputs.
+// The image and its dividing line provide one accessible comparison control.
 for (const stage of $$('[data-wipe]')) {
-  const range = document.getElementById(stage.dataset.wipe);
-  if (!range) continue;
-  const paint = () => {
-    const value = clamp(Number(range.value), 0, 100);
+  let value = Number(stage.dataset.wipe);
+  const paint = next => {
+    value = Math.round(clamp(next, 0, 100));
     stage.style.setProperty('--split', `${value}%`);
-    range.setAttribute('aria-valuetext', `${value}% original, ${100 - value}% CloserFace`);
+    stage.setAttribute('aria-valuenow', String(value));
+    stage.setAttribute('aria-valuetext', `${value}% original, ${100 - value}% CloserFace`);
   };
-  range.addEventListener('input', paint);
   let pointer = null;
   const move = e => {
     const rect = stage.getBoundingClientRect();
-    range.value = String(Math.round(clamp((e.clientX - rect.left) / rect.width, 0, 1) * 100));
-    paint();
+    paint((e.clientX - rect.left) / rect.width * 100);
   };
   stage.addEventListener('pointerdown', e => {
     if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -39,7 +37,19 @@ for (const stage of $$('[data-wipe]')) {
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
     stage.addEventListener(name, e => { if (e.pointerId === pointer) pointer = null; });
   }
-  paint();
+  stage.addEventListener('keydown', e => {
+    let next;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = value - 1;
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = value + 1;
+    else if (e.key === 'PageDown') next = value - 10;
+    else if (e.key === 'PageUp') next = value + 10;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = 100;
+    else return;
+    e.preventDefault();
+    paint(next);
+  });
+  paint(value);
 }
 
 // Citation copy also works on a plain HTTP preview (Clipboard API fallback).

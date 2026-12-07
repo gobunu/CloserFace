@@ -10,8 +10,8 @@
   <meta property="og:description" content="One-step diffusion for realistic portrait restoration under texture smearing.">
   <meta property="og:image" content="https://raw.githubusercontent.com/gobunu/CloserFace/main/images/showcase/afarface_01608.png">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="assets/styles.css?v=20261207-brand">
-  <script src="assets/main.js?v=20261207" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261207-wipe">
+  <script src="assets/main.js?v=20261207-wipe" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -77,31 +77,31 @@
       <figure class="figure gallery-figure">
         <div class="gallery-grid">
           <div class="gallery-case">
-            <div class="wipe" id="hero-wipe" data-wipe="hero-range" style="--split:44%" aria-label="AfarFace input and restored image comparison">
+            <div class="wipe" id="hero-wipe" data-wipe="44" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" aria-orientation="horizontal" style="--split:44%" aria-label="AfarFace input and restored image comparison">
               <img class="wipe-before" src="assets/examples/afarface_01608/input.webp" width="512" height="512" alt="AfarFace: degraded input">
               <img class="wipe-after" src="assets/examples/afarface_01608/result.webp" width="512" height="512" alt="AfarFace: CloserFace restoration with reference">
               <span class="wipe-label wipe-label-before">Input</span><span class="wipe-label wipe-label-after">CloserFace</span>
               <span class="wipe-divider" aria-hidden="true"><span class="wipe-handle">‹&nbsp;›</span></span>
             </div>
-            <div class="gallery-control"><input id="hero-range" type="range" min="0" max="100" value="44" aria-label="AfarFace before-and-after comparison"><span class="gallery-title">AfarFace</span></div>
+            <div class="gallery-control"><span class="gallery-title">AfarFace</span></div>
           </div>
           <div class="gallery-case">
-            <div class="wipe" id="showcase-wipe-1" data-wipe="showcase-range-1" style="--split:44%" aria-label="Real-world input and restored image comparison">
+            <div class="wipe" id="showcase-wipe-1" data-wipe="44" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" aria-orientation="horizontal" style="--split:44%" aria-label="Real-world input and restored image comparison">
               <img class="wipe-before" src="assets/examples/real_world_C170/input.webp" width="512" height="512" alt="Real-world: degraded input">
               <img class="wipe-after" src="assets/examples/real_world_C170/result.webp" width="512" height="512" alt="Real-world: CloserFace restoration with reference">
               <span class="wipe-label wipe-label-before">Input</span><span class="wipe-label wipe-label-after">CloserFace</span>
               <span class="wipe-divider" aria-hidden="true"><span class="wipe-handle">‹&nbsp;›</span></span>
             </div>
-            <div class="gallery-control"><input id="showcase-range-1" type="range" min="0" max="100" value="44" aria-label="Real-world before-and-after comparison"><span class="gallery-title">Real-world</span></div>
+            <div class="gallery-control"><span class="gallery-title">Real-world</span></div>
           </div>
           <div class="gallery-case">
-            <div class="wipe" id="showcase-wipe-2" data-wipe="showcase-range-2" style="--split:44%" aria-label="ReFace-Test input and restored image comparison">
+            <div class="wipe" id="showcase-wipe-2" data-wipe="44" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" aria-orientation="horizontal" style="--split:44%" aria-label="ReFace-Test input and restored image comparison">
               <img class="wipe-before" src="assets/examples/reface_443/input.webp" width="512" height="512" alt="ReFace-Test: degraded input">
               <img class="wipe-after" src="assets/examples/reface_443/result.webp" width="512" height="512" alt="ReFace-Test: CloserFace restoration with reference">
               <span class="wipe-label wipe-label-before">Input</span><span class="wipe-label wipe-label-after">CloserFace</span>
               <span class="wipe-divider" aria-hidden="true"><span class="wipe-handle">‹&nbsp;›</span></span>
             </div>
-            <div class="gallery-control"><input id="showcase-range-2" type="range" min="0" max="100" value="44" aria-label="ReFace-Test before-and-after comparison"><span class="gallery-title">ReFace-Test</span></div>
+            <div class="gallery-control"><span class="gallery-title">ReFace-Test</span></div>
           </div>
         </div>
         <figcaption class="caption">Reference-guided CloserFace results on smartphone captures, real-world portraits, and standard benchmarks. Drag each dividing line to compare the input and restored image. <a href="#visual-results">More qualitative results.</a></figcaption>
