@@ -69,14 +69,20 @@ $('#copy-citation').addEventListener('click', async () => {
   }
 });
 
-// Display the independent, country-level visitor map and its pageview count automatically.
-// Respect explicit browser privacy preferences; no additional tracker is loaded.
+// Display a lightweight visitor map with the independent counter's cumulative total.
+// The map records the pageview; the second image is display-only (Stats4U's rl=1).
+// Load it after the map so both show the same counter without recording a second hit.
 const visitorMap = $('#visitor-map-image');
+const visitorCount = $('#visitor-count-image');
 const privacyOptOut = navigator.globalPrivacyControl === true ||
   ['1', 'yes'].includes(navigator.doNotTrack) || window.doNotTrack === '1';
-if (visitorMap && !privacyOptOut) {
+if (visitorMap && visitorCount && !privacyOptOut) {
   visitorMap.addEventListener('load', () => {
     $('#visitor-statistics').hidden = false;
+    visitorCount.addEventListener('load', () => {
+      $('#visitor-total').hidden = false;
+    }, { once: true });
+    visitorCount.src = visitorCount.dataset.src;
   }, { once: true });
   visitorMap.src = visitorMap.dataset.src;
 }
