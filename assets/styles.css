@@ -480,13 +480,6 @@ button:disabled { cursor: default; }
 .region-images span { display: block; padding: 6px 3px; line-height: 1.4; }
 .acquisition-figure { max-width: 820px; }
 
-.result-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; padding: 6px; align-items: stretch; }
-.result-grid.unpaired { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.result-label { text-align: center; font-size: 15px; font-weight: 600; line-height: 1.35; padding: 2px 2px 5px; }
-.result-tile { display: block; overflow: hidden; background: #f5f5f5; }
-.result-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.result-tile:hover { outline: 2px solid var(--blue); outline-offset: -2px; }
-.visual-note { padding: 10px 0 0; font-weight: 400; }
 .more-results { color: var(--muted); font-size: 16px; text-align: center; margin: 22px auto 0; }
 .visitor-card { max-width: 440px; margin: 0 auto 26px; }
 .visitor-card h3 { font-size: 18px; margin: 0 0 11px; }
@@ -511,8 +504,6 @@ button:disabled { cursor: default; }
   .region-images { gap: 3px; padding: 4px; }
   .region-images > div { font-size: 10px; }
   .region-images span { padding: 5px 2px; }
-  .result-grid { gap: 3px; padding: 4px; }
-  .result-label { font-size: 10px; padding: 3px 0; }
   .more-results { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -526,3 +517,8 @@ button:disabled { cursor: default; }
   .closerface-brand .logo-icon { width: 60px; height: 60px; flex-basis: 60px; }
   .closerface-brand .wordmark-type { width: min(222px, calc(100vw - 112px)); }
 }
+
+/* Original paper visual figures, with supplementary groups collapsed by default. */
+.paper-visual-figure a { display: block; cursor: zoom-in; }
+.supp-visual-group { font-size: 17px; margin: 10px 0 0; }
+.supp-visual-group .details-content { padding-left: 0; }
