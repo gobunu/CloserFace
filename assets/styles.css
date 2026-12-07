@@ -481,19 +481,12 @@ button:disabled { cursor: default; }
 .acquisition-figure { max-width: 820px; }
 
 .more-results { color: var(--muted); font-size: 16px; text-align: center; margin: 22px auto 0; }
-.visitor-card { max-width: 440px; margin: 0 auto 26px; }
-.visitor-card h3 { font-size: 18px; margin: 0 0 11px; }
-.visitor-map { padding: 8px 12px; border: 1px solid #e4e4e4; border-radius: 6px; background: #fafafa; }
-.visitor-map img { margin: 0 auto; width: min(100%,360px); height: auto; }
-.visitor-map a img { max-height: 180px; width: auto; object-fit: contain; }
-.map-status { display: block; margin: 2px auto 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-.visitor-controls { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin: 9px 0; }
-.visitor-controls button { border: 1px solid #d4dfea; color: var(--blue-dark); background: #f1f6fd; padding: 6px 9px; border-radius: 5px; font-size: 12px; }
-.visitor-controls button:disabled { color: #666; background: #f5f5f5; }
-.visitor-controls span, .visitor-note { font-size: 12px; line-height: 1.5; color: var(--muted); }
-.visitor-controls img { width: auto; height: 20px; }
-.visitor-note { margin: 0; }
+.visitor-statistics { max-width: 420px; margin: 0 auto 24px; }
+.visitor-map-link { display: inline-block; max-width: 100%; }
+.visitor-map-link img { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; }
+.visitor-note { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 7px 0 0; }
 .footer-note { font-size: 14px; margin: 3px auto; color: var(--muted); }
+.template-credit { max-width: 900px; }
 
 @media (max-width: 760px) {
   .affiliation { font-size: 13px; }

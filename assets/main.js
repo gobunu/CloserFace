@@ -1,14 +1,5 @@
 'use strict';
 
-// Use a dedicated project-page counter rather than the GitHub README's counter.
-// Set mapImage and mapPage to this site's own MapMyVisitors-generated values.
-// No geographic data is fabricated and no remote widget is loaded before consent.
-const VISITOR_WIDGET = Object.freeze({
-  badgeUrl: 'https://visitor-badge.laobi.icu/badge?page_id=gobunu.CloserFace.project-page&right_color=green',
-  mapImage: '',
-  mapPage: '',
-});
-
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const clamp = (v,min,max) => Math.min(max,Math.max(min,v));
@@ -78,47 +69,14 @@ $('#copy-citation').addEventListener('click', async () => {
   }
 });
 
-// Opt-in visitor analytics. The decorative outline is always local and is never
-// described as observed traffic. A generated site-specific map can be added
-// above without modifying the rest of the page.
-const visitorButton = $('#visitor-load');
-const hasMap = Boolean(VISITOR_WIDGET.mapImage && VISITOR_WIDGET.mapPage);
-if (hasMap) {
-  visitorButton.textContent = 'Show visit count & map ↗';
-  $('#map-status').textContent = 'Visitor map available on request';
+// Display the independent, country-level visitor map and its pageview count automatically.
+// Respect explicit browser privacy preferences; no additional tracker is loaded.
+const visitorMap = $('#visitor-map-image');
+const privacyOptOut = navigator.globalPrivacyControl === true ||
+  ['1', 'yes'].includes(navigator.doNotTrack) || window.doNotTrack === '1';
+if (visitorMap && !privacyOptOut) {
+  visitorMap.addEventListener('load', () => {
+    $('#visitor-statistics').hidden = false;
+  }, { once: true });
+  visitorMap.src = visitorMap.dataset.src;
 }
-let visitorLoaded = false;
-visitorButton.addEventListener('click', () => {
-  if (visitorLoaded || visitorButton.disabled) return;
-  visitorButton.disabled = true;
-  const counter = $('#visitor-count');
-  const status = $('#counter-status');
-  status.textContent = 'Loading visit count…';
-  const enableRetry = () => {
-    counter.hidden = true;
-    status.textContent = 'Counter unavailable. Try again later.';
-    visitorButton.disabled = false;
-  };
-  const timeout = window.setTimeout(enableRetry, 12000);
-  counter.onload = () => {
-    window.clearTimeout(timeout); counter.hidden = false;
-    status.textContent = 'Project-page widget loads';
-    visitorButton.textContent = 'Visit count loaded';
-    visitorLoaded = true; visitorButton.disabled = true;
-  };
-  counter.onerror = () => { window.clearTimeout(timeout); enableRetry(); };
-  // Distinct page_id means the repository badge traffic is not folded in.
-  counter.src = VISITOR_WIDGET.badgeUrl;
-  if (hasMap) {
-    const image = $('#live-map'), link = $('#map-link');
-    $('#map-status').textContent = 'Loading geographic map…';
-    image.onload = () => {
-      link.href = VISITOR_WIDGET.mapPage;
-      link.hidden = false;
-      $('#world-base').hidden = true;
-      $('#map-status').textContent = 'Approximate locations · visitor widget loads';
-    };
-    image.onerror = () => { $('#map-status').textContent = 'Geographic map unavailable'; };
-    image.src = VISITOR_WIDGET.mapImage;
-  }
-});
