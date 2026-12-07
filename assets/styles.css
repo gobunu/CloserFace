@@ -481,6 +481,9 @@ button:disabled { cursor: default; }
 .acquisition-figure { max-width: 820px; }
 
 .more-results { color: var(--muted); font-size: 16px; text-align: center; margin: 22px auto 0; }
+.visitor-map { max-width: 380px; margin: 0 auto 22px; }
+.visitor-map a { display: inline-block; max-width: 100%; }
+.visitor-map img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .footer-note { font-size: 14px; margin: 3px auto; color: var(--muted); }
 .template-credit { max-width: 900px; }
 
