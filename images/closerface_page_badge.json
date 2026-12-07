@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "label": "CloserFace",
+  "message": "page",
+  "color": "168293",
+  "style": "flat",
+  "logoSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\" role=\"img\" aria-label=\"Pixel-to-face contour\"><title>CloserFace: pixel-to-face contour</title><path d=\"M77 23C65 13 49 11 35 16L39 27C50 23 61 25 69 32Z\" fill=\"#e5eef7\"/><path d=\"M35 81C49 87 64 85 77 74L69 65C61 72 50 74 39 70Z\" fill=\"#e5eef7\"/><rect x=\"22\" y=\"19\" width=\"13\" height=\"13\" rx=\"2\" fill=\"#a6cbe0\"/><rect x=\"10\" y=\"35\" width=\"18\" height=\"18\" rx=\"3\" fill=\"#71d7dc\"/><rect x=\"13\" y=\"56\" width=\"16\" height=\"16\" rx=\"2.5\" fill=\"#a3e1e4\"/><rect x=\"29\" y=\"67\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#a6cbe0\"/><rect x=\"3\" y=\"56\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#e0f5f5\"/><path d=\"M52 30C62 30 67 37 67 43L73 49L67 52L66 58C66 62 63 64 57 64L55 70\" fill=\"none\" stroke=\"#71d7dc\" stroke-width=\"5.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"62\" cy=\"44\" r=\"2.6\" fill=\"#71d7dc\"/></svg>"
+}

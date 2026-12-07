@@ -17,6 +17,9 @@
 </p>
 
 <p align="center">
+  <a href="https://gobunu.github.io/CloserFace/">
+    <img src="https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgobunu%2FCloserFace%2Fmain%2Fimages%2Fcloserface_page_badge.json&amp;cacheSeconds=300" alt="CloserFace project page"/>
+  </a>
   <a href="https://arxiv.org/abs/2612.04102">
     <img src="https://img.shields.io/badge/Paper-arXiv-red?logo=arxiv&logoSvg" alt="arXiv"/>
   </a>
