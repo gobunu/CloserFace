@@ -890,3 +890,88 @@ body:has(.viewer[open]) {
     break-inside: avoid;
   }
 }
+
+html body[data-paper] {
+  --accent: #05698e;
+  --mark: #0386af;
+  --ink: #202934;
+  --text: #34404e;
+  --muted: #596575;
+  --strong: #496f87;
+}
+html body[data-paper].dark-theme {
+  --accent: #74bfdc;
+  --mark: #60b3d0;
+  --ink: #e8edf4;
+  --text: #d1dbe3;
+  --muted: #acbac8;
+  --strong: #496f87;
+}
+.paper-nav a:hover {
+  text-decoration: underline;
+}
+html .paper-head .venue {
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+html .paper-head .venue::before,
+html .paper-head .venue::after {
+  display: none;
+}
+html .actions .button,
+html .copy {
+  border-radius: 5px;
+  font-weight: 500;
+}
+html .image-comparer {
+  border-radius: 4px;
+}
+html .paper-head .actions a:first-child:hover,
+html .copy:hover {
+  background: #36566e;
+  border-color: #36566e;
+}
+html :is(.band, .section.soft) {
+  background: var(--paper);
+  border-block-start: 1px solid var(--edge);
+}
+html .section:not(.soft) {
+  border-block-start: 1px solid var(--edge);
+}
+html .paper-head .hero-inner h1 {
+  letter-spacing: -0.018em;
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans";
+  src: url("fonts/HarmonyOS_Sans_Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+html :is(.brand, .home-link, h1) {
+  font-family: "HarmonyOS Sans", "IBM Plex Sans", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-synthesis: none;
+}
+.font-notice {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 0 auto;
+  padding: 0 1rem 1.5rem;
+  color: var(--subtle, var(--muted));
+  text-align: center;
+}
+.font-notice a {
+  color: inherit;
+  text-decoration: underline;
+}
+@media screen and (forced-colors: none) {
+  html :is(#navigation, .paper-nav) a[aria-current] {
+    color: var(--accent);
+    font-weight: 550;
+    box-shadow: none;
+    background: linear-gradient(90deg, var(--mark), var(--accent)) left bottom/100% 2px no-repeat;
+  }
+}
